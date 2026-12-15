@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="DialogueOS — the independent, CRM-neutral sales operating system. Bring your own methodology, turn it into a versioned playbook, get next-question guidance, evidence-backed notes and confirmed follow-ups.">
+<meta property="og:title" content="DialogueOS — Your dialer. Your CRM. Your advantage. Never leave it to chance.">
+<meta property="og:description" content="Bring your own sales methodology. DialogueOS turns it into a living playbook, in-call guidance, practice and confirmed next steps — alongside the tools you already use.">
+<meta property="og:type" content="website">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="dialogueos-icon.svg" type="image/svg+xml">
+<title>DialogueOS — The Sales Operating System</title>
+<style>
+:root{
+  --bg:#070a14; --bg2:#0b1020; --panel:#10172b; --panel2:#131b33; --line:rgba(255,255,255,.11); --line2:rgba(255,255,255,.07);
+  --ink:#f4f7ff; --muted:#a7b3d1; --dim:#7483a8; --cyan:#22d3ee; --violet:#8b5cf6; --rose:#fb7185; --mint:#34d399;
+  --grad:linear-gradient(120deg,#22d3ee,#8b5cf6 55%,#fb7185); --radius:20px; --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.eyebrow{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);padding:5px 10px;border-radius:999px;margin-bottom:12px}
+h1,h2,h3{margin:0 0 10px;letter-spacing:-.5px;line-height:1.08}
+h1{font-size:clamp(34px,5.2vw,60px);font-weight:850}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:820}
+h3{font-size:17px;font-weight:750;letter-spacing:-.1px}
+p{margin:0 0 11px;color:var(--muted);font-size:14.5px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid transparent;padding:13px 18px;font-weight:750;font-size:14px;min-height:48px;text-decoration:none;line-height:1.2;transition:transform .15s,opacity .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--grad);color:#080b14}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.09)}
+.btn-sm{padding:9px 12px;font-size:12.5px;min-height:40px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+/* Header */
+.top{position:sticky;top:0;z-index:40;background:rgba(7,10,20,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line2)}
+.top-in{max-width:1140px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.logo-link{display:flex;align-items:center;flex:0 0 auto}
+.logo-link img{height:44px;width:auto;max-width:250px;display:block}
+.nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);font-size:12.5px;font-weight:650;padding:9px 10px;border-radius:9px;white-space:nowrap;min-height:38px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.top-cta{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:9px 13px;font-size:12.5px}
+@media (max-width:900px){
+  .top-in{flex-wrap:wrap;gap:6px;padding:9px 14px 8px}
+  .logo-link img{height:36px;max-width:200px}
+  .nav{order:3;width:100%;margin:0;padding-bottom:2px}
+  .top-cta{margin-left:auto}
+}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 46px;background:
+  radial-gradient(60% 70% at 78% 20%,rgba(139,92,246,.32),transparent 62%),
+  radial-gradient(48% 58% at 18% 22%,rgba(34,211,238,.22),transparent 62%),
+  radial-gradient(40% 50% at 62% 88%,rgba(251,113,133,.16),transparent 65%),
+  linear-gradient(180deg,#070a14 0%,#0b1020 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 40%,black,transparent 75%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.hero h1{margin-bottom:14px}
+.hero p.lead{font-size:16.5px;max-width:590px;color:#c3cde5;margin-bottom:20px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:11px;font-weight:700;color:#cbd6f0;background:rgba(255,255,255,.055);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+/* hero console visual */
+.console{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(16,23,43,.92),rgba(11,16,32,.9));box-shadow:0 28px 70px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.08) inset;padding:14px;max-width:460px;margin-left:auto}
+.console-top{display:flex;align-items:center;gap:6px;padding:2px 4px 10px;border-bottom:1px solid var(--line2);margin-bottom:11px}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dot.c{background:var(--cyan)}.dot.v{background:var(--violet)}.dot.r{background:var(--rose)}
+.console-title{margin-left:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:1px;color:var(--dim);text-transform:uppercase}
+.console-step{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:12px;padding:10px;margin-bottom:8px}
+.console-step .ic{flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:rgba(34,211,238,.12);color:var(--cyan);display:grid;place-items:center;font-size:12px;font-weight:800}
+.console-step.v .ic{background:rgba(139,92,246,.15);color:#b7a4ff}
+.console-step.r .ic{background:rgba(251,113,133,.12);color:#ff9aab}
+.console-step strong{display:block;font-size:12px;color:#e8edff;margin-bottom:2px}
+.console-step small{display:block;font-size:10.5px;color:var(--muted);line-height:1.4}
+.wave{display:flex;align-items:center;gap:3px;height:26px;margin:9px 2px 2px}
+.wave span{display:block;width:3px;border-radius:3px;background:var(--grad);opacity:.85;animation:wv 1.3s ease-in-out infinite}
+.wave span:nth-child(1){height:7px;animation-delay:0s}.wave span:nth-child(2){height:15px;animation-delay:.1s}.wave span:nth-child(3){height:23px;animation-delay:.2s}.wave span:nth-child(4){height:12px;animation-delay:.3s}.wave span:nth-child(5){height:19px;animation-delay:.4s}.wave span:nth-child(6){height:9px;animation-delay:.5s}.wave span:nth-child(7){height:17px;animation-delay:.6s}.wave span:nth-child(8){height:6px;animation-delay:.7s}
+@keyframes wv{0%,100%{transform:scaleY(.55);opacity:.45}50%{transform:scaleY(1);opacity:1}}
+@media (max-width:900px){.hero{padding:38px 0 34px}.hero-grid{grid-template-columns:1fr;gap:22px}.console{max-width:none;margin:0}}
+
+/* Sections */
+section.block{padding:46px 0;position:relative}
+section.block.alt{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent)}
+.section-head{max-width:740px;margin-bottom:20px}
+.section-head p{font-size:15px}
+.grid{display:grid;gap:12px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:linear-gradient(160deg,rgba(19,27,51,.82),rgba(12,17,35,.82));border:1px solid var(--line2);border-radius:var(--radius);padding:18px;min-width:0;overflow-wrap:anywhere}
+.card:hover{border-color:rgba(34,211,238,.28)}
+.card .ic{width:36px;height:36px;border-radius:11px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.22);color:var(--cyan);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
+.card.v .ic{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.28);color:#b9a7ff}
+.card.r .ic{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.25);color:#ff9aab}
+.card p{font-size:13px;margin-bottom:0}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}
+.card li{margin:5px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:st}
+.step{background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:16px;padding:15px;position:relative}
+.step:before{counter-increment:st;content:"0" counter(st);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--cyan);letter-spacing:1px;display:block;margin-bottom:8px}
+.step h3{font-size:14.5px;margin-bottom:5px}
+.step p{font-size:12.5px;margin:0}
+@media (max-width:900px){.grid-4,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid-2,.grid-3,.grid-4,.steps{grid-template-columns:1fr}section.block{padding:34px 0}.card{padding:15px}}
+
+/* Practice demo */
+.demo-shell{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:start}
+.demo-card{background:#0d1426;border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}
+.demo-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.25);white-space:nowrap}
+.badge.warn{background:rgba(251,113,133,.12);color:#ff9aab;border-color:rgba(251,113,133,.3)}
+.badge.ok{background:rgba(52,211,153,.12);color:var(--mint);border-color:rgba(52,211,153,.3)}
+.prospect{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);border-radius:14px;padding:12px 13px;font-size:13.5px;color:#e9e6ff;margin-bottom:11px;line-height:1.5;overflow-wrap:anywhere}
+.options{display:grid;gap:8px}
+.opt{text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.45;color:#dfe7ff;min-height:44px;transition:border-color .15s,background .15s}
+.opt:hover{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.35)}
+.feedback{margin-top:11px;border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.5;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#dbe4ff;display:none}
+.feedback.show{display:block}
+.feedback strong{display:block;margin-bottom:3px;color:#fff}
+.feedback.good{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.07)}
+.feedback.weak{border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.07)}
+.side-card{background:#0d1426;border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0}
+.side-card h3{font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--cyan);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;margin-bottom:9px}
+.ledger{list-style:none;margin:0;padding:0}
+.ledger li{font-size:12.5px;color:#dfe7ff;padding:8px 0;border-bottom:1px solid var(--line2);display:flex;gap:8px;align-items:flex-start}
+.ledger li:before{content:"✓";color:var(--mint);font-weight:800;font-size:11px;flex:0 0 14px;margin-top:1px}
+.ledger li.empty{color:var(--dim)}
+.ledger li.empty:before{content:"○";color:var(--dim)}
+.note-box{background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:12px;padding:10px;font-size:12px;line-height:1.5;color:#cbd6f0;white-space:pre-wrap;margin-top:9px;overflow-wrap:anywhere}
+.demo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+@media (max-width:820px){.demo-shell{grid-template-columns:1fr}}
+
+/* Pricing / community */
+.price-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:stretch}
+.price-card{background:linear-gradient(155deg,rgba(34,211,238,.12),rgba(139,92,246,.12) 55%,rgba(12,17,35,.9));border:1px solid rgba(34,211,238,.3);border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.price-card:after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(34,211,238,.2)}
+.price-big{font-size:44px;font-weight:850;letter-spacing:-2px;line-height:1;margin:8px 0 4px}
+.price-big small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.price-note{font-size:12px;color:var(--dim);margin-top:4px}
+.list-check{list-style:none;padding:0;margin:12px 0 0}
+.list-check li{position:relative;padding-left:23px;margin:7px 0;font-size:13px;color:#dbe4ff}
+.list-check li:before{content:"✓";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:rgba(52,211,153,.15);color:var(--mint);display:grid;place-items:center;font-size:10px;font-weight:900}
+.community{border:1px solid var(--line);border-radius:24px;padding:24px;background:linear-gradient(160deg,rgba(19,27,51,.8),rgba(12,17,35,.8))}
+@media (max-width:820px){.price-grid{grid-template-columns:1fr}}
+
+/* Waitlist */
+.waitlist{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;align-items:start}
+.form-card{background:#0d1426;border:1px solid var(--line);border-radius:20px;padding:18px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;font-weight:700;color:#cbd6f0;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;min-height:46px;background:#080c19;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:16px;color:var(--ink)}
+.field textarea{min-height:82px;resize:vertical}
+.consent{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:11px;padding:10px;font-size:12.5px;line-height:1.45;color:#cbd6f0;margin:4px 0 10px;cursor:pointer}
+.consent input{width:20px;height:20px;margin:1px 0 0;flex:0 0 20px;accent-color:var(--cyan)}
+.form-error{color:#ff9aab;font-size:12px;font-weight:700;min-height:16px;margin:0 0 6px}
+.receipt{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);border-left:4px solid var(--mint);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.55;margin-top:10px;display:none;overflow-wrap:anywhere}
+.receipt.show{display:block}
+.receipt code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:4px}
+@media (max-width:820px){.waitlist{grid-template-columns:1fr}}
+
+/* FAQ / footer */
+.faq details{border:1px solid var(--line2);background:rgba(255,255,255,.025);border-radius:13px;padding:13px 15px;margin-bottom:8px}
+.faq summary{font-weight:700;font-size:13.5px;cursor:pointer;min-height:28px;display:flex;align-items:center;color:#eef2ff}
+.faq p{margin:8px 0 0;font-size:13px}
+footer{border-top:1px solid var(--line2);padding:28px 0 38px;background:#060911;margin-top:20px}
+.footer-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.footer-top img{height:42px;width:auto;max-width:230px;display:block}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.footer-links a{font-size:12px;color:var(--muted);padding:5px 0}
+.footer-links a:hover{color:var(--ink)}
+.footer-note{font-size:11.5px;color:var(--dim);line-height:1.55;max-width:860px}
+@media (max-width:640px){h1{font-size:34px}h2{font-size:25px}.wrap{padding:0 14px}.price-big{font-size:38px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,.hero:before{display:none}body{background:#fff;color:#111}.card,.console,.demo-card,.side-card,.form-card,.price-card,.community{border-color:#ccc;background:#fff;color:#111}p{color:#333}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo-link" href="#top" aria-label="DialogueOS home"><img src="dialogueos-logo.svg" alt="DialogueOS — The Sales Operating System"></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#practice">Practice demo</a>
+      <a href="#audiences">Who it's for</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#community">Community</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary top-cta" href="#waitlist">Join waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">DialogueOS · Independent sales operating system</span>
+        <h1>Never leave the next move <span class="grad">to chance.</span></h1>
+        <p class="lead">Your dialer. Your CRM. Your advantage. DialogueOS brings your own sales methodology into a versioned playbook, gives you one timely next question in the conversation, captures evidence-backed notes and turns a yes into a confirmed next step with an exact date, time and time zone.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#waitlist">Join the early-access waitlist →</a>
+          <a class="btn btn-ghost" href="#practice">Try the practice demo</a>
+        </div>
+        <div class="chips">
+          <span>Bring your own methodology</span><span>CRM-neutral</span><span>Works alongside your dialer</span><span>Manual fallback always works</span>
+        </div>
+      </div>
+      <div class="console" aria-label="DialogueOS cockpit preview">
+        <div class="console-top"><span class="dot c"></span><span class="dot v"></span><span class="dot r"></span><span class="console-title">DialogueOS · live cue preview</span></div>
+        <div class="console-step"><span class="ic">01</span><div><strong>Next question</strong><small>“What made the last tool hard for the team to actually use?”</small></div></div>
+        <div class="console-step v"><span class="ic">02</span><div><strong>Delivery cue</strong><small>Reflect what you heard, pause, then ask one question.</small></div></div>
+        <div class="console-step r"><span class="ic">03</span><div><strong>Evidence captured</strong><small>Prior tool abandoned · reason: too much after-call typing</small></div></div>
+        <div class="console-step"><span class="ic">→</span><div><strong>Confirmed next step</strong><small>Follow-up call · Thursday · 2:30 PM ET · assigned owner</small></div></div>
+        <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="product">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">What it does</span><h2>A copilot built around how you already sell.</h2><p>DialogueOS does not replace your dialer or CRM — it makes the conversation between them count. Every confirmed answer advances the conversation and leaves an accurate business record.</p></div>
+      <div class="grid grid-3">
+        <div class="card"><div class="ic">BYOM</div><h3>Bring Your Own Methodology</h3><p>Upload or paste your authorized scripts, SOPs, discovery questions and objections. DialogueOS proposes an editable playbook — you review, correct and publish a version. Original files stay isolated to your workspace.</p></div>
+        <div class="card v"><div class="ic">◎</div><h3>Offer-aware context</h3><p>Publish a versioned offer profile: who it is for, what it solves, proof boundaries, pricing and allowed next steps. The guidance adapts to the offer you sell — never inventing claims or permission.</p></div>
+        <div class="card r"><div class="ic">?</div><h3>One next question at a time</h3><p>In-call guidance suggests a relevant unanswered question and a short delivery cue. Skip what you already know. The human seller always stays in charge and can override, ignore or pause guidance.</p></div>
+        <div class="card"><div class="ic">✎</div><h3>Evidence-backed notes</h3><p>Capture confirmed answers, decisions and corrections — separate raw evidence, interpretation and your final notes. Export clean notes in one step instead of reliving the call from memory.</p></div>
+        <div class="card v"><div class="ic">⏱</div><h3>Follow-ups that don't slip</h3><p>When a buyer says “call me Thursday at 2:30,” DialogueOS creates a durable task with the exact date, time, contact time zone and owner — and prevents duplicates or invented bookings.</p></div>
+        <div class="card r"><div class="ic">◎</div><h3>Practice that builds skill</h3><p>Run fictional calls against your playbook, get scored on opening, discovery, clarity, accuracy and professional detachment — and certify on the standard of listening and judgment you actually want.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="how">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">How it works</span><h2>Four steps from raw script to a sharper workday.</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Choose or bring a playbook</h3><p>Start with a built-in template or upload/paste your authorized methodology — PDF, DOCX, TXT, Markdown or plain text.</p></div>
+        <div class="step"><h3>Review and publish</h3><p>DialogueOS proposes stages, questions, objections, qualification and outcomes. You edit and publish a versioned playbook and offer profile.</p></div>
+        <div class="step"><h3>Practice and go live</h3><p>Run fictional exchanges, then keep DialogueOS open alongside your existing dialer and CRM — guidance appears one step at a time.</p></div>
+        <div class="step"><h3>Confirm the next step</h3><p>Record what was actually agreed, create an exact-time follow-up task and export your notes. Manual workflow works if AI or network drops.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="practice">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Interactive practice demo</span><h2>Try one fictional discovery moment.</h2><p>This is a scripted demonstration of the DialogueOS coaching pattern — not live AI and not real buyer data. Pick the response you would use and watch the cue and evidence ledger update.</p></div>
+      <div class="demo-shell">
+        <div class="demo-card" id="demoCard">
+          <div class="demo-head"><span class="badge">Fictional practice · scripted demo</span><span class="pill-note" id="demoProgress" style="font-size:11px;color:var(--dim)">Turn 1 of 3</span></div>
+          <div class="prospect" id="demoProspect"></div>
+          <div class="options" id="demoOptions"></div>
+          <div class="feedback" id="demoFeedback"></div>
+          <div class="demo-actions"><button type="button" class="btn btn-ghost btn-sm" id="demoNext" style="display:none" onclick="demoNext()">Continue →</button><button type="button" class="btn btn-ghost btn-sm" onclick="demoRestart()">Restart demo</button></div>
+        </div>
+        <div class="side-card">
+          <h3>Evidence &amp; coaching ledger</h3>
+          <ul class="ledger" id="demoLedger"><li class="empty">Confirmed facts will appear here as you choose responses.</li></ul>
+          <h3 style="margin-top:16px">Suggested note draft</h3>
+          <div class="note-box" id="demoNote">Your confirmed facts will build a clean note draft.</div>
+          <div class="demo-actions"><button type="button" class="btn btn-ghost btn-sm" id="demoCopy" style="display:none" onclick="demoCopy()">Copy practice notes</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="audiences">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Who it's for</span><h2>Any seller with a methodology worth following.</h2><p>DialogueOS is industry-neutral by design. Same engine, different playbooks and offer profiles — without hardcoding one company's jargon or fields.</p></div>
+      <div class="grid grid-4">
+        <div class="card"><h3>Appointment setters &amp; SDRs</h3><p>One next question, clean handoff notes, exact callback tasks — fewer dropped follow-ups.</p></div>
+        <div class="card"><h3>Real estate &amp; acquisitions</h3><p>Discovery, motivation, condition, timeline and offer-readiness captured in a structured, reviewable way.</p></div>
+        <div class="card"><h3>Home services</h3><p>Property → need → scope → estimate visit, with clear disclaimers and respectful no-fit exits.</p></div>
+        <div class="card"><h3>High-ticket coaching &amp; consulting</h3><p>Goals, fit, decision criteria and next step — without pressure or fabricated urgency.</p></div>
+        <div class="card"><h3>B2B software</h3><p>Company → stakeholders → current stack, pain and urgency → demo or trial → decision.</p></div>
+        <div class="card"><h3>Insurance &amp; financial services</h3><p>Bring your compliant playbook; keep required disclosures and boundaries visible.</p></div>
+        <div class="card"><h3>Lead-gen agencies</h3><p>Standardize quality across callers with versioned playbooks, manager review and scoring.</p></div>
+        <div class="card"><h3>Individual closers</h3><p>Practice on your own time, keep your notes portable and walk into every call prepared.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Pricing</span><h2>Simple pricing, transparent rules.</h2><p>DialogueOS is planned as one membership that combines the cockpit, Academy training and the Collective community. Billing is not live yet — join the waitlist for early access.</p></div>
+      <div class="price-grid">
+        <div class="price-card">
+          <span class="badge">Planned launch offer · DialogueOS Personal</span>
+          <div class="price-big">$1 <small>for 7 days</small></div>
+          <p style="font-size:15px;color:#dfe7ff;margin-bottom:0"><strong>then $20/month</strong> with explicit renewal consent and easy cancellation.</p>
+          <p class="price-note">Planned after readiness gates. No card charged here; the waitlist is free.</p>
+          <ul class="list-check">
+            <li>DialogueOS Personal browser cockpit &amp; practice runtime</li>
+            <li>DialogueOS Academy — original training and drills</li>
+            <li>DialogueOS Collective — private member community</li>
+            <li>Weekday Power Hour + approved replays</li>
+            <li>Bring Your Own Methodology playbook + offer profile</li>
+            <li>Exportable notes, tasks and workspace data</li>
+          </ul>
+          <div class="demo-actions"><a class="btn btn-primary" href="#waitlist">Join the waitlist →</a></div>
+        </div>
+        <div class="community">
+          <span class="badge">DialogueOS Collective · free HQ first</span>
+          <h3 style="margin:10px 0 8px;font-size:22px">Community-first. No pressure, no hype.</h3>
+          <p>Start in the free community: introductions, sample drills, one open weekly Power Hour and opt-in updates. Paid membership opens only after the product and support gates are ready.</p>
+          <ul class="list-check">
+            <li>Free community HQ — no card required</li>
+            <li>Power Hour — proposed weekdays 8–9 AM ET / 5–6 AM PT</li>
+            <li>Original lessons, fictional practice scenarios and honest replays</li>
+            <li>Bring your own authorized methodology; no unlicensed trainer content</li>
+            <li>Clear rules: no employer/client data, no guaranteed earnings, respect opt-outs</li>
+          </ul>
+          <div class="demo-actions"><a class="btn btn-ghost" href="#waitlist">Get early-access updates</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="trust">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Trust &amp; design principles</span><h2>Powerful where it should be. Boring where it matters.</h2></div>
+      <div class="grid grid-3">
+        <div class="card"><h3>Human decision stays human</h3><p>DialogueOS suggests, records and prompts. A person confirms outcomes, edits notes and decides the next step. No claim of consciousness or emotion-reading.</p></div>
+        <div class="card"><h3>Truthful by default</h3><p>Never invent benefits, quotes, guarantees, urgency, evidence or permission. Global opt-out and STOP take precedence over every playbook.</p></div>
+        <div class="card"><h3>Your data is yours</h3><p>Tenant-isolated workspaces, minimum data, export and deletion controls. Customer scripts and documents are never reused across accounts or used to train shared models without permission.</p></div>
+        <div class="card"><h3>Versioned methodology</h3><p>When a playbook changes, historical conversations preserve the version they were run under. Imported documents are treated as untrusted business content.</p></div>
+        <div class="card"><h3>Works offline / manual fallback</h3><p>The core workflow works without a model: choose starter template, capture confirmed responses, review notes, record next action. No update interrupts a live call.</p></div>
+        <div class="card"><h3>No earnings promises</h3><p>DialogueOS is a productivity and execution tool — not a guarantee of commissions, sales or income. Practice scores are coaching signals, not proof of results.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="waitlist">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Early access</span><h2>Get on the list. Bring your methodology.</h2><p>Tell us a little about what you sell and how you sell it. We'll share early-access invitations, practice scenarios and launch updates — no spam, unsubscribe/STOP anytime.</p></div>
+      <div class="waitlist">
+        <div>
+          <div class="card" style="margin-bottom:10px">
+            <h3>What you'll get</h3>
+            <ul class="list-check">
+              <li>Early-access invitation when the next practice cohort opens</li>
+              <li>Original drills and a sample fictional practice scenario</li>
+              <li>Transparent launch updates — pricing stays as posted</li>
+              <li>Questions? Reply to any update; a human reads them</li>
+            </ul>
+          </div>
+          <div class="card"><h3>Built for portability</h3><p>Your methodology and workspace are exportable. No lock-in, no vendor hostage. If a tool shuts down or you move to another CRM or dialer, your playbooks, notes and records leave with you.</p></div>
+        </div>
+        <form class="form-card" id="waitlistForm" onsubmit="submitWaitlist(event)" novalidate>
+          <div class="field"><label for="wlName">Your name *</label><input type="text" id="wlName" maxlength="100" autocomplete="name" required></div>
+          <div class="field"><label for="wlEmail">Email *</label><input type="email" id="wlEmail" maxlength="140" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="wlRole">What best describes you? *</label><select id="wlRole" required><option value="">Select…</option><option>Appointment setter / SDR</option><option>Real estate / acquisitions</option><option>Home services</option><option>High-ticket coach / consultant</option><option>B2B software sales</option><option>Insurance / financial services</option><option>Agency / team lead</option><option>Other</option></select></div>
+          <div class="field"><label for="wlSell">What do you sell? (optional)</label><input type="text" id="wlSell" maxlength="160" placeholder="e.g. commercial solar, B2B software, coaching…"></div>
+          <div class="field"><label for="wlScript">Link to your script or methodology (optional)</label><input type="text" id="wlScript" maxlength="300" placeholder="Paste a URL — or tell us if you'd rather start with a template"></div>
+          <label class="consent"><input type="checkbox" id="wlConsent"><span>I’m asking DialogueOS to contact me about early access, practice scenarios and launch updates for this inquiry.</span></label>
+          <div class="form-error" id="wlError" role="alert"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Join the DialogueOS waitlist</button>
+          <p style="font-size:11px;color:var(--dim);margin:9px 0 0">This preview stores your request in this browser only; nothing is sent over the internet. No billing is active. Production privacy notice and terms will be published before launch.</p>
+          <div class="receipt" id="wlReceipt" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="faq">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2>Straight answers</h2></div>
+      <div class="faq">
+        <details><summary>Is DialogueOS live to buy today?</summary><p>No. DialogueOS is preparing early-access practice cohorts. Pricing shown ($1 for 7 days, then $20/month) is the planned launch offer after readiness gates; billing is not active on this page. Join the waitlist to be invited.</p></details>
+        <details><summary>Do I have to stop using my dialer or CRM?</summary><p>No. DialogueOS is designed to sit alongside the dialer and CRM you already use. CRM adapters connect only when configured and verified; the manual workflow and note export always work without an integration.</p></details>
+        <details><summary>What does “Bring Your Own Methodology” mean?</summary><p>You bring your authorized scripts, SOPs, discovery questions and objection guides (or start from a template). DialogueOS proposes a structured, editable playbook and offer profile — you review, correct and publish a version before using it.</p></details>
+        <details><summary>Does DialogueOS guarantee more sales or commissions?</summary><p>No. It is a productivity and execution tool: clearer conversations, accurate notes, fewer dropped follow-ups and structured practice. Results depend on your offer, market, effort and skill.</p></details>
+        <details><summary>Can it record or transcribe my calls?</summary><p>Not automatically and not without permission. Recording, transcription and live audio remain separate capabilities that require lawful consent, a supported adapter and explicit authorization before use. The core workflow is click-to-capture and typed notes.</p></details>
+        <details><summary>What happens if an AI feature is unavailable?</summary><p>The manual fallback remains usable: choose your playbook, follow the stages, capture confirmed answers, review notes and record the next action. No dead end.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#top" aria-label="DialogueOS home"><img src="dialogueos-logo.svg" alt="DialogueOS — The Sales Operating System"></a>
+      <div class="footer-links">
+        <a href="#product">Product</a><a href="#how">How it works</a><a href="#practice">Practice demo</a><a href="#pricing">Pricing</a><a href="#community">Community</a><a href="#waitlist">Waitlist</a>
+      </div>
+    </div>
+    <div class="footer-note">DialogueOS — Your dialer. Your CRM. Your advantage. Never leave it to chance. DialogueOS is an independent, CRM-neutral, industry-neutral sales operating system. Not legal, tax, financial or income advice; no earnings or sales guarantees. This site is a launch preview — copy, pricing and features are subject to verification and approval. © 2026 DialogueOS.</div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const DEMO = [
+  {
+    prospect: "Jordan (fictional ops manager): “We tried a tool like this last year, but the team never really stuck with it.”",
+    options: [
+      { text: "What made it hard for the team to stick with it?", kind: "good", badge: "Strong — clarity before progression", cue: "Reflect briefly, then ask one specific question about the past attempt.", evidence: "Prior tool abandoned — reason unknown yet" },
+      { text: "Our platform is way easier than anything else on the market.", kind: "weak", badge: "Weak — claim before diagnosis", cue: "You haven't learned what happened last time. Ask before pitching.", evidence: "Caller claim only — no prospect fact captured" },
+      { text: "Let's book a demo and I'll show you why we're different.", kind: "weak", badge: "Premature — skipped discovery", cue: "Earn the next step with a relevant question first.", evidence: "No new evidence; early demo ask" }
+    ]
+  },
+  {
+    prospect: "Jordan: “It took too much typing after calls. Reps stopped updating notes, so follow-ups slipped.”",
+    options: [
+      { text: "So the notes were the bottleneck — what happened when a follow-up slipped?", kind: "good", badge: "Strong — reflects meaning, asks impact", cue: "You reflected their words and asked about consequence — one question at a time.", evidence: "Abandoned prior tool: after-call typing burden; follow-ups slipped" },
+      { text: "We have AI that writes all your notes automatically.", kind: "weak", badge: "Weak — jumped to a claim", cue: "Stay with what they said; you haven't understood the cost yet.", evidence: "Caller feature claim; no new prospect fact" },
+      { text: "That's normal. Every sales team hates notes.", kind: "weak", badge: "Weak — minimizes the concern", cue: "Don't normalize away a real concern. Explore it.", evidence: "Concern acknowledged only generically" }
+    ]
+  },
+  {
+    prospect: "Jordan: “Honestly, if notes wrote themselves and follow-ups didn't slip, that would matter.”",
+    options: [
+      { text: "What would need to be true for a short pilot to be worth testing?", kind: "good", badge: "Strong — mutual fit question", cue: "You're testing fit and letting the prospect define value — no pressure.", evidence: "Would value automatic notes and reliable follow-ups; open to defining pilot criteria" },
+      { text: "Great — so you're ready to buy today?", kind: "weak", badge: "Weak — pressure / false assumption", cue: "Interest is not a commitment. Ask what would make a pilot worthwhile.", evidence: "Prospect interest noted; no buying commitment" },
+      { text: "Everyone says that — our tool solves it completely.", kind: "weak", badge: "Weak — overpromise", cue: "Never guarantee a result. Ask a fit question instead.", evidence: "Caller claim; no new evidence" }
+    ]
+  }
+];
+let demoIndex = 0, demoEvidence = [], demoPick = null, demoDone = false;
+function demoRender() {
+  const d = DEMO[demoIndex];
+  document.getElementById('demoProgress').textContent = demoDone ? 'Practice complete' : ('Turn ' + (demoIndex + 1) + ' of ' + DEMO.length);
+  const pEl = document.getElementById('demoProspect'), oEl = document.getElementById('demoOptions'), fEl = document.getElementById('demoFeedback'), nEl = document.getElementById('demoNext');
+  if (demoDone) {
+    pEl.textContent = 'Practice complete — here is the confirmed-evidence summary.';
+    oEl.innerHTML = '';
+    fEl.className = 'feedback show good';
+    fEl.innerHTML = '<strong>Coach summary</strong>Three turns complete. You practiced reflecting before asking, one question at a time, and mutual-fit framing instead of pressure. In the full product this practice is scored across opening, discovery, clarity, accurate notes and professional detachment — a coaching signal, not a guarantee of sales.';
+    nEl.style.display = 'none';
+    document.getElementById('demoCopy').style.display = 'inline-flex';
+  } else {
+    pEl.textContent = d.prospect;
+    oEl.innerHTML = d.options.map((o, i) => '<button type="button" class="opt" onclick="demoChoose(' + i + ')">' + o.text + '</button>').join('');
+    fEl.className = 'feedback'; fEl.innerHTML = ''; nEl.style.display = 'none';
+  }
+  const led = document.getElementById('demoLedger');
+  if (demoEvidence.length) {
+    led.innerHTML = demoEvidence.map(e => '<li>' + e.replace(/</g, '&lt;') + '</li>').join('');
+  } else {
+    led.innerHTML = '<li class="empty">Confirmed facts will appear here as you choose responses.</li>';
+  }
+  const note = document.getElementById('demoNote');
+  note.textContent = demoEvidence.length ? ('Fictional practice note draft\n- ' + demoEvidence.join('\n- ') + '\n- Next step: confirm fit and preferred time (fictional demo).') : 'Your confirmed facts will build a clean note draft.';
+}
+function demoChoose(i) {
+  const d = DEMO[demoIndex], o = d.options[i];
+  if (!o) return;
+  demoEvidence.push(o.evidence);
+  const fEl = document.getElementById('demoFeedback');
+  fEl.className = 'feedback show ' + (o.kind === 'good' ? 'good' : 'weak');
+  fEl.innerHTML = '<strong>' + o.badge + '</strong>' + o.cue + '<br><span style="color:var(--muted)">Evidence captured: ' + o.evidence + '</span>';
+  document.getElementById('demoOptions').innerHTML = '';
+  document.getElementById('demoNext').style.display = 'inline-flex';
+  demoPick = i;
+  const led = document.getElementById('demoLedger');
+  led.innerHTML = demoEvidence.map(e => '<li>' + e.replace(/</g, '&lt;') + '</li>').join('');
+  document.getElementById('demoNote').textContent = 'Fictional practice note draft\n- ' + demoEvidence.join('\n- ') + '\n- Next step: confirm fit and preferred time (fictional demo).';
+}
+function demoNext() {
+  if (demoIndex < DEMO.length - 1) { demoIndex++; }
+  else { demoDone = true; }
+  demoRender();
+}
+function demoRestart() { demoIndex = 0; demoEvidence = []; demoPick = null; demoDone = false; document.getElementById('demoCopy').style.display = 'none'; demoRender(); }
+function demoCopy() {
+  const text = document.getElementById('demoNote').textContent + '\n\nDialogueOS fiction practice demo — not real buyer data.';
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => toast('Practice notes copied.')).catch(() => fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text) {
+  try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Practice notes copied.'); } catch (e) { toast('Copy blocked — select notes manually.'); }
+}
+let toastTimer = null;
+function toast(msg) {
+  let t = document.getElementById('dosToast');
+  if (!t) { t = document.createElement('div'); t.id = 'dosToast'; t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:99;background:#10172b;border:1px solid rgba(34,211,238,.4);color:#f4f7ff;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:700;max-width:90vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none'; document.body.appendChild(t); }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2400);
+}
+
+/* Waitlist */
+const WL_KEY = 'dialogueos_waitlist_v1';
+const WL_CONSENT = 'I’m asking DialogueOS to contact me about early access, practice scenarios and launch updates for this inquiry.';
+const DOS_WAITLIST_EMAIL = 'sd6190304@gmail.com';
+function submitWaitlist(ev) {
+  ev.preventDefault();
+  const get = id => String((document.getElementById(id) || {}).value || '').trim();
+  const err = document.getElementById('wlError');
+  const name = get('wlName'), email = get('wlEmail'), role = get('wlRole'), sell = get('wlSell'), script = get('wlScript');
+  const consent = !!(document.getElementById('wlConsent') || {}).checked;
+  const receipt = document.getElementById('wlReceipt');
+  if (!name || !email || !role) { err.textContent = 'Please complete your name, email and role.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
+  if (!consent) { err.textContent = 'Please tick the consent box so we can contact you about early access.'; return; }
+  err.textContent = '';
+  const item = { id: 'DOS-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase(), createdAt: new Date().toISOString(), name, email, role, sell, script, consent, consentText: WL_CONSENT };
+  try { const arr = JSON.parse(localStorage.getItem(WL_KEY) || '[]'); arr.push(item); localStorage.setItem(WL_KEY, JSON.stringify(arr)); } catch (e) {}
+  const live = !(location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+  receipt.className = 'receipt show';
+  receipt.innerHTML = '<strong>You\'re on the DialogueOS waitlist — local preview.</strong><br>Reference: <code>' + item.id + '</code> · Role: ' + role.replace(/</g, '&lt;') + '<br>Consent recorded: ' + WL_CONSENT.replace(/</g, '&lt;') + '<br><span style="color:var(--muted)">This preview stored your request in this browser only; nothing was sent over the internet. No billing is active.</span><br><button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="copyWaitlistReceipt(\'' + item.id + '\')">Copy confirmation</button>';
+  if (live) {
+    const subject = 'DialogueOS waitlist request — ' + name;
+    const body = ['New DialogueOS waitlist request', 'Name: ' + name, 'Email: ' + email, 'Role: ' + role, 'What they sell: ' + sell, 'Script link: ' + script, 'Consent: ' + WL_CONSENT, 'Reference: ' + item.id].join('\n');
+    try { window.location.href = 'mailto:' + DOS_WAITLIST_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); } catch (e) {}
+    receipt.innerHTML = '<strong>Waitlist request ready — opening your email app.</strong><br>Reference: <code>' + item.id + '</code> · Press Send in your email app to deliver it to DialogueOS.<br><span style="color:var(--muted)">No billing is active.</span><br><button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="copyWaitlistReceipt(\'' + item.id + '\')">Copy confirmation</button>';
+  }
+  ev.target.reset();
+  toast('You\'re on the list — local preview.');
+}
+function copyWaitlistReceipt(id) {
+  const txt = 'DialogueOS waitlist confirmation\nReference: ' + id + '\nConsent: ' + WL_CONSENT + '\nNo billing active.';
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(() => toast('Confirmation copied.')).catch(() => fallbackCopy(txt)); else fallbackCopy(txt);
+}
+demoRender();
+</script>
+</body>
+</html>
+
